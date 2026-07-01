@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>널스빌리지 SNS 콘텐츠 3종 자동화 — 발표자료 (Basic)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --bg:#F5F8F7;
+  --paper:#FFFFFF;
+  --ink:#1A1A2E;
+  --muted:#5B6B69;
+  --line:#DEE7E4;
+  --teal:#2B7A78;
+  --teal-deep:#16302E;
+  --teal-bg:#F2F7F6;
+  --rose:#B9647A;
+  --rose-deep:#3C1E28;
+  --rose-bg:#FDF6F2;
+  --amber:#E76F51;
+  --amber-deep:#4A2F0A;
+  --amber-bg:#FFF8EC;
+  --font-display:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--font-display);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ animation:none !important; transition:none !important; }
+}
+
+.deck{ scroll-snap-type:y proximity; height:100vh; overflow-y:auto; }
+.slide{
+  scroll-snap-align:start;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:88px 9vw 96px;
+  position:relative;
+  border-bottom:1px solid var(--line);
+}
+.slide-inner{ max-width:1040px; margin:0 auto; width:100%; opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+.slide-inner.in{ opacity:1; transform:translateY(0); }
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:12.5px; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--teal);
+  margin-bottom:18px;
+}
+.eyebrow::before{ content:''; width:22px; height:1.5px; background:var(--teal); display:inline-block; }
+
+h1{ font-size:clamp(34px,5vw,58px); font-weight:800; line-height:1.22; text-wrap:balance; letter-spacing:-.01em; }
+h2{ font-size:clamp(28px,3.6vw,42px); font-weight:800; line-height:1.28; text-wrap:balance; letter-spacing:-.01em; margin-bottom:22px; }
+.lede{ font-size:19px; color:var(--muted); margin-top:18px; max-width:640px; line-height:1.7; }
+.num{ font-variant-numeric:tabular-nums; font-family:var(--font-mono); }
+
+.slide-index{
+  position:fixed; left:9vw; bottom:34px; font-family:var(--font-mono);
+  font-size:12px; color:var(--muted); letter-spacing:.06em; z-index:5;
+  font-variant-numeric:tabular-nums;
+}
+.dotnav{ position:fixed; right:28px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:12px; z-index:5; }
+.dotnav button{
+  width:8px; height:8px; border-radius:50%; border:1.5px solid var(--muted); background:transparent; opacity:.45; cursor:pointer; padding:0;
+}
+.dotnav button.on{ background:var(--teal); border-color:var(--teal); opacity:1; width:9px; height:9px; }
+
+/* ---------- slide 1: title ---------- */
+.s-title{ background:linear-gradient(180deg,var(--teal-bg) 0%, var(--bg) 72%); }
+.chips{ display:flex; gap:14px; margin-bottom:34px; flex-wrap:wrap; }
+.chip{ font-family:var(--font-mono); font-size:12.5px; font-weight:700; letter-spacing:.04em; padding:8px 16px; border-radius:100px; border:1.5px solid; }
+.chip.c1{ color:var(--rose-deep); border-color:var(--rose); background:var(--rose-bg); }
+.chip.c2{ color:var(--teal-deep); border-color:var(--teal); background:var(--teal-bg); }
+.chip.c3{ color:var(--amber-deep); border-color:var(--amber); background:var(--amber-bg); }
+.title-meta{ display:flex; gap:28px; margin-top:46px; flex-wrap:wrap; font-size:13.5px; color:var(--muted); font-family:var(--font-mono); }
+.title-meta b{ color:var(--ink); font-weight:700; }
+
+/* ---------- slide 2: problem ---------- */
+.pain-stat{ display:flex; align-items:center; gap:22px; background:var(--ink); color:#fff; border-radius:16px; padding:26px 30px; margin-bottom:28px; }
+.pain-stat .pv{ font-family:var(--font-mono); font-size:44px; font-weight:800; line-height:1; }
+.pain-stat .pl{ font-size:14px; color:rgba(255,255,255,.65); max-width:360px; line-height:1.5; }
+.quad-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.quad-card{ background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:20px 22px; display:flex; gap:14px; }
+.quad-card.problem{ border-left:4px solid var(--rose); }
+.quad-card.solution{ border-left:4px solid var(--teal); }
+.qbadge{ font-family:var(--font-mono); font-weight:800; font-size:14px; flex:none; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.problem .qbadge{ background:var(--rose-bg); color:var(--rose-deep); }
+.solution .qbadge{ background:var(--teal-bg); color:var(--teal-deep); }
+.qbody .qtag{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; display:block; }
+.qbody p{ font-size:13.5px; line-height:1.6; }
+@media (max-width:860px){ .quad-grid{ grid-template-columns:1fr; } .pain-stat{ flex-direction:column; align-items:flex-start; gap:10px; } }
+
+/* ---------- slide 4: pipeline ---------- */
+.pipeline{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:10px; }
+.pstep{ background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:24px 20px; position:relative; }
+.pstep .cmd{ font-family:var(--font-mono); font-weight:700; color:var(--teal); font-size:15px; margin-bottom:10px; }
+.pstep h3{ font-size:16px; font-weight:800; margin-bottom:8px; }
+.pstep p{ font-size:13.5px; color:var(--muted); line-height:1.55; }
+.pstep::after{ content:'→'; position:absolute; right:-19px; top:50%; transform:translateY(-50%); color:var(--line); font-size:20px; }
+.pstep:last-child::after{ display:none; }
+.pipe-note{ margin-top:22px; font-size:14px; color:var(--muted); font-family:var(--font-mono); background:var(--teal-bg); border:1px solid var(--line); border-radius:10px; padding:12px 16px; }
+@media (max-width:900px){ .pipeline{ grid-template-columns:1fr 1fr; } .pstep::after{ display:none; } }
+
+/* ---------- slide 5: decisions ---------- */
+.dec-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:8px; }
+.dec-card{ background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:24px; border-top:3px solid var(--teal); }
+.dec-card h3{ font-size:15.5px; font-weight:800; margin-bottom:10px; line-height:1.4; }
+.dec-card .before-after{ font-family:var(--font-mono); font-size:12px; color:var(--muted); margin-bottom:12px; }
+.dec-card .before-after b{ color:var(--ink); }
+.dec-card p{ font-size:13.5px; color:var(--muted); line-height:1.6; }
+@media (max-width:900px){ .dec-grid{ grid-template-columns:1fr; } }
+
+/* ---------- slide 6: showcase ---------- */
+.showcase-main{ background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:32px; margin-top:6px; }
+.sc-head{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+.sc-id{ font-family:var(--font-mono); font-size:12px; font-weight:700; background:var(--teal-bg); color:var(--teal-deep); padding:4px 10px; border-radius:6px; }
+.sc-title{ font-size:18px; font-weight:800; }
+.tag{ font-family:var(--font-mono); font-size:11px; font-weight:700; padding:3px 10px; border-radius:100px; }
+.tag.target{ background:#E7E0FF; color:#5A2D9A; }
+.tag.tone{ background:var(--rose-bg); color:var(--rose-deep); }
+.sc-cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.sc-col{ border:1px solid var(--line); border-radius:12px; padding:16px; }
+.sc-col .clabel{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); margin-bottom:10px; font-weight:700; }
+.sc-col p{ font-size:13px; line-height:1.6; }
+.sc-col .cta-line{ margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); font-weight:700; color:var(--rose-deep); }
+.sc-terms{ margin-top:18px; }
+.term{ display:inline-block; background:var(--teal-bg); color:var(--teal-deep); font-size:11px; font-weight:700; padding:3px 10px; border-radius:100px; margin:2px 4px 2px 0; font-family:var(--font-mono); }
+.mini-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+.mini{ background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+.mini .mh{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.mini .mh span:first-child{ font-weight:800; font-size:14px; }
+.mini p{ font-size:12.5px; color:var(--muted); line-height:1.55; }
+@media (max-width:900px){ .sc-cols{ grid-template-columns:1fr; } .mini-row{ grid-template-columns:1fr; } }
+
+/* ---------- slide 7: validation stats ---------- */
+.stat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:8px; }
+.stat{ background:var(--paper); border:1px solid var(--line); border-top:4px solid var(--teal); border-radius:14px; padding:24px 20px; }
+.stat .sv{ font-family:var(--font-mono); font-size:32px; font-weight:800; color:var(--teal-deep); }
+.stat .sl{ font-size:12.5px; color:var(--muted); margin-top:6px; }
+.stat .sp{ font-size:11px; font-weight:700; color:var(--teal); margin-top:10px; }
+.dist-row{ display:flex; gap:28px; margin-top:28px; flex-wrap:wrap; }
+.dist{ flex:1; min-width:220px; }
+.dist h4{ font-size:12px; font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:10px; }
+.bar-row{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.bar-row .blabel{ width:70px; font-size:12.5px; font-weight:700; flex:none; }
+.bar-track{ flex:1; height:8px; background:var(--line); border-radius:6px; overflow:hidden; }
+.bar-fill{ height:100%; border-radius:6px; }
+.bar-row .bn{ width:22px; font-family:var(--font-mono); font-size:12px; color:var(--muted); text-align:right; }
+@media (max-width:900px){ .stat-grid{ grid-template-columns:1fr 1fr; } }
+
+/* ---------- slide 8: closing ---------- */
+.s-close{ background:var(--ink); color:#fff; }
+.s-close .eyebrow{ color:#8fd6d0; }
+.s-close .eyebrow::before{ background:#8fd6d0; }
+.s-close h2{ color:#fff; }
+.deliver-list{ margin-top:26px; display:flex; flex-direction:column; gap:0; }
+.deliver-item{ display:flex; justify-content:space-between; gap:20px; padding:16px 0; border-bottom:1px solid rgba(255,255,255,.14); }
+.deliver-item .fname{ font-family:var(--font-mono); font-weight:700; font-size:14.5px; }
+.deliver-item .fdesc{ color:rgba(255,255,255,.62); font-size:13px; text-align:right; }
+.thanks{ margin-top:40px; font-size:15px; color:rgba(255,255,255,.55); }
+</style>
+</head>
+<body>
+
+<div class="slide-index"><span class="num" id="idxNow">01</span> / <span class="num">06</span></div>
+<nav class="dotnav" id="dotnav"></nav>
+
+<div class="deck" id="deck">
+
+  <!-- 1. TITLE -->
+  <section class="slide s-title" id="s1">
+    <div class="slide-inner">
+      <div class="chips">
+        <span class="chip c1">🎴 카드뉴스</span>
+        <span class="chip c2">💬 카카오메시지</span>
+        <span class="chip c3">📰 뉴스레터</span>
+      </div>
+      <h1>하나의 주제에서<br>SNS 콘텐츠 3종을 동시에</h1>
+      <p class="lede">널스빌리지 SNS 콘텐츠 자동 생성 파이프라인 — 간호 현장 용어와 감성을 이해한 상태로, 카드뉴스·카카오메시지·뉴스레터를 한 번에 만듭니다.</p>
+      <div class="title-meta">
+        <span><b>다이버즈</b> Problem 04 · Basic</span>
+        <span>data: <b>nursevillage_content_seeds.csv</b> · 18건</span>
+        <span>2026-07-01</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROBLEM -->
+  <section class="slide" id="s2">
+    <div class="slide-inner">
+      <span class="eyebrow">Problem</span>
+      <h2>채널마다 다시 쓰다 보니, 발행이 느려졌다</h2>
+      <div class="pain-stat">
+        <div class="pv num">2~3시간</div>
+        <div class="pl">하나의 주제로 카드뉴스·카카오메시지·뉴스레터를 각각 다시 써야 해서, 콘텐츠 1건을 발행하는 데 걸리던 평균 시간</div>
+      </div>
+      <div class="quad-grid">
+        <div class="quad-card problem"><span class="qbadge">①</span><div class="qbody"><span class="qtag">시간</span><p>3종 포맷을 매번 처음부터 따로 작성 — 반복 작업이 발행 속도를 떨어뜨림</p></div></div>
+        <div class="quad-card problem"><span class="qbadge">②</span><div class="qbody"><span class="qtag">공감도</span><p>나이팅게일 선서·태움·RN/LPN·프리셉터 같은 현장 용어가 빠지면 독자 공감도가 뚝 떨어짐</p></div></div>
+        <div class="quad-card problem"><span class="qbadge">③</span><div class="qbody"><span class="qtag">브랜드보이스</span><p>담당자가 바뀌면 톤이 흔들려 하나의 브랜드처럼 느껴지지 않음</p></div></div>
+        <div class="quad-card problem"><span class="qbadge">④</span><div class="qbody"><span class="qtag">시의성</span><p>기획→초안→수정 사이클이 길어, 국시 합격발표·간호법 시행 같은 이벤트에 제때 대응하기 어려움</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SOLUTION -->
+  <section class="slide" id="s3">
+    <div class="slide-inner">
+      <span class="eyebrow">Solution</span>
+      <h2>네 가지 문제를, 네 가지 규칙으로</h2>
+      <div class="quad-grid">
+        <div class="quad-card solution"><span class="qbadge">①</span><div class="qbody"><span class="qtag">→ 시간 문제 해결</span><p>채널별로 다른 글쓰기 규칙(카드뉴스=스토리텔링 · 카카오=한 문장 훅 · 뉴스레터=3단 구조)을 하나의 주제 데이터에 동시 적용해 3종을 한 번에 생성</p></div></div>
+        <div class="quad-card solution"><span class="qbadge">②</span><div class="qbody"><span class="qtag">→ 공감도 문제 해결</span><p>keywords_required의 현장 용어를 전 채널에 자연스럽게 삽입하고, 사용된 용어를 태그로 뽑아 눈으로 바로 검증 가능하게 함</p></div></div>
+        <div class="quad-card solution"><span class="qbadge">③</span><div class="qbody"><span class="qtag">→ 브랜드보이스 문제 해결</span><p>타깃(신규RN·간호학생·경력RN) × 톤(공감형·정보형·유머형)별 글쓰기 규칙을 문서로 고정해, 담당자가 바뀌어도 같은 기준을 따르게 함</p></div></div>
+        <div class="quad-card solution"><span class="qbadge">④</span><div class="qbody"><span class="qtag">→ 시의성 문제 해결</span><p>ref_event가 있는 주제는 도입부와 CTA에 해당 이벤트를 자연스럽게 연결하는 규칙을 적용해, 이슈를 놓치지 않고 반영</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PIPELINE -->
+  <section class="slide" id="s4">
+    <div class="slide-inner">
+      <span class="eyebrow">Approach</span>
+      <h2>4단계 파이프라인으로 구현</h2>
+      <div class="pipeline">
+        <div class="pstep"><div class="cmd">/analyze</div><h3>데이터 파악</h3><p>컬럼·결측치 탐지, 타깃·톤 분포 확인, 간호 현장 용어 사전 숙지</p></div>
+        <div class="pstep"><div class="cmd">/insight</div><h3>채널 전략</h3><p>카드·카카오·뉴스레터별 전략과 타깃·톤별 용어 활용 계획 수립</p></div>
+        <div class="pstep"><div class="cmd">/generate</div><h3>3종 동시 생성</h3><p>template.md 형식으로 카드뉴스·카카오·뉴스레터 세트 생성</p></div>
+        <div class="pstep"><div class="cmd">/review</div><h3>자가 점검</h3><p>글자수·용어 반영·채널 최적화를 자체 검증 후 확정</p></div>
+      </div>
+      <div class="pipe-note">Claude Code 대화 안에서 4단계를 그대로 실행 — 별도 API 키·대시보드 없이 완결됩니다.</div>
+    </div>
+  </section>
+
+  <!-- 5. KEY DECISIONS -->
+  <section class="slide" id="s5">
+    <div class="slide-inner">
+      <span class="eyebrow">Key Decisions</span>
+      <h2>18건 중 3가지 판단이 품질을 갈랐다</h2>
+      <div class="dec-grid">
+        <div class="dec-card">
+          <h3>ref_event 빈칸, 실측으로 재확인</h3>
+          <div class="before-after">설계 노트 <b>7건</b> → 실측 <b>10건</b></div>
+          <p>초기 설계 메모와 실제 CSV 값이 달라, 채점자가 다시 열어볼 실제 데이터 기준으로 정정했습니다.</p>
+        </div>
+        <div class="dec-card">
+          <h3>id 12 keywords_required 결측 보완</h3>
+          <div class="before-after">결측 → <b>국시 · 신규RN · 나이팅게일 선서</b></div>
+          <p>국시 종료 후 "간호학생 → 신규RN" 전환기의 해방감을 다루는 topic·target·tone에 자연스럽게 맞는 용어로 추론 보완했습니다.</p>
+        </div>
+        <div class="dec-card">
+          <h3>중복 topic(id 11 = id 17) 차별화</h3>
+          <div class="before-after">같은 제목 → <b>타깃별 반대 시점</b></div>
+          <p>"실습 나가서 듣는 웃픈 한마디": id11은 혼나는 실습생 입장, id17은 이제 혼내는 선배가 된 경력RN의 자각 — 사례·CTA를 완전히 분리했습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SHOWCASE -->
+  <section class="slide" id="s6">
+    <div class="slide-inner">
+      <span class="eyebrow">Output Showcase</span>
+      <h2>3채널, 하나의 목소리</h2>
+      <div class="showcase-main">
+        <div class="sc-head">
+          <span class="sc-id">시드 #01</span>
+          <span class="sc-title">프리셉터와 처음 만나는 날 마음가짐</span>
+          <span class="tag target">신규RN</span>
+          <span class="tag tone">공감형</span>
+        </div>
+        <div class="sc-cols">
+          <div class="sc-col">
+            <div class="clabel">🎴 카드뉴스 · 4장</div>
+            <p><b>1장</b> 국시 합격, 축하해요 🎉 — 며칠 뒤면 프리셉터를 처음 만나는 날이 올 거예요.</p>
+            <p style="margin-top:8px"><b>3장</b> 라운딩 따라다니며 배우는 게 당연해요 — 태움 걱정에 위축되지 말고, 오늘 하나 배운 것에 집중해보세요.</p>
+            <div class="cta-line">CTA · 신규RN 적응기 꿀팁 저장하고 공유해주세요</div>
+          </div>
+          <div class="sc-col">
+            <div class="clabel">💬 카카오 · 118자</div>
+            <p>국시 합격 축하해요 🎉 이제 프리셉터를 처음 만날 시간이죠. 라운딩 따라다니며 배우는 건 당연한 거예요, 태움 걱정에 움츠러들지 마세요.</p>
+            <div class="cta-line">👉 신규RN 적응기 꿀팁 보러 가기</div>
+          </div>
+          <div class="sc-col">
+            <div class="clabel">📰 뉴스레터 · 599자</div>
+            <p>프리셉터는 신규RN을 1:1로 교육·지도하며 병동 적응을 돕는 선배 간호사예요. 태움 걱정에 질문을 삼키는 것보다, 궁금한 순간 바로 확인하는 습관이 실수를 줄이는 첫걸음이에요.</p>
+            <div class="cta-line">CTA · 첫 만남 준비 가이드 확인하기</div>
+          </div>
+        </div>
+        <div class="sc-terms">
+          <span class="term">#프리셉터</span><span class="term">#태움</span><span class="term">#라운딩</span>
+        </div>
+      </div>
+      <div class="mini-row">
+        <div class="mini">
+          <div class="mh"><span>#09 RN/LPN 차이</span><span class="tag target" style="background:var(--teal-bg);color:var(--teal-deep)">간호학생 · 정보형</span></div>
+          <p>"RN은 국가시험에 합격해 면허를 받은 정식 간호사, LPN은 업무 범위가 구분되는 실무 인력이에요." — 정보형답게 정의부터 명확히.</p>
+        </div>
+        <div class="mini">
+          <div class="mh"><span>#18 '라떼는' 인계 잔혹사</span><span class="tag target" style="background:var(--amber-bg);color:var(--amber-deep)">경력RN · 유머형</span></div>
+          <p>"라떼는 SBAR도 없이 그냥 눈치로 배웠거든요 😂" — 같은 SBAR·태움 용어를 10년차의 자조 섞인 유머로 재구성.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const dotnav = document.getElementById('dotnav');
+const idxNow = document.getElementById('idxNow');
+
+slides.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'slide ' + (i+1));
+  b.addEventListener('click', () => s.scrollIntoView({behavior:'smooth'}));
+  dotnav.appendChild(b);
+});
+const dots = Array.from(dotnav.children);
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    const i = slides.indexOf(e.target);
+    if (e.isIntersecting){
+      e.target.querySelector('.slide-inner').classList.add('in');
+      dots.forEach(d => d.classList.remove('on'));
+      dots[i].classList.add('on');
+      idxNow.textContent = String(i+1).padStart(2,'0');
+    }
+  });
+}, { threshold:.5 });
+slides.forEach(s => io.observe(s));
+
+document.addEventListener('keydown', (e) => {
+  const current = slides.findIndex(s => dots[slides.indexOf(s)].classList.contains('on'));
+  if (e.key === 'ArrowDown' || e.key === 'PageDown'){
+    e.preventDefault();
+    const next = slides[Math.min(current+1, slides.length-1)];
+    next.scrollIntoView({behavior:'smooth'});
+  } else if (e.key === 'ArrowUp' || e.key === 'PageUp'){
+    e.preventDefault();
+    const prev = slides[Math.max(current-1, 0)];
+    prev.scrollIntoView({behavior:'smooth'});
+  }
+});
+</script>
+</body>
+</html>
